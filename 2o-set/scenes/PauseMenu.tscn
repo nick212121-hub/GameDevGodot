@@ -1,0 +1,572 @@
+[gd_scene load_steps=27 format=3 uid="uid://b4axeum34rx3o"]
+
+[ext_resource type="Script" uid="uid://c5j4evykje0xf" path="res://scripts/pause_menu.gd" id="1_jvnd5"]
+[ext_resource type="Texture2D" uid="uid://cr8kk87e8pdyg" path="res://assets/Buttons/Close.png" id="2_5w6ei"]
+[ext_resource type="Texture2D" uid="uid://yw8qnbw2mdon" path="res://assets/Buttons/pixil-frame-0 (3).png" id="2_g4jo0"]
+[ext_resource type="PackedScene" uid="uid://ep7s8pec5v71" path="res://scenes/level_2.tscn" id="2_yx35g"]
+[ext_resource type="Texture2D" uid="uid://b7743he8qnuaa" path="res://assets/Buttons/ClosePressed.png" id="3_jiu6o"]
+[ext_resource type="Texture2D" uid="uid://b5j6fahb7fsuc" path="res://assets/Buttons/pixil-frame-0 (2).png" id="3_komsw"]
+[ext_resource type="Texture2D" uid="uid://kg5hvsgsjx34" path="res://assets/Buttons/pixil-frame-0 (4).png" id="4_40atx"]
+[ext_resource type="AudioStream" uid="uid://dblliw2foa52q" path="res://assets/sound/sfx/click.wav" id="7_yx35g"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_jvnd5"]
+font_size = 18
+outline_size = 5
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_abn1t"]
+texture = ExtResource("4_40atx")
+region_rect = Rect2(4, 5, 12, 12)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_40atx"]
+bg_color = Color(0.57849133, 0.30984885, 0.058210157, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yx35g"]
+bg_color = Color(0.5803922, 0.30980393, 0.05882353, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_40atx"]
+texture = ExtResource("2_g4jo0")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yx35g"]
+texture = ExtResource("3_komsw")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vd2mf"]
+texture = ExtResource("3_komsw")
+
+[sub_resource type="Animation" id="Animation_vd2mf"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Panel:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Panel:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(423.5, 207.5)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Panel:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_abn1t"]
+resource_name = "close"
+length = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Panel:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(0.85, 0.85)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Panel:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(423.5, 207.5), Vector2(450, 270)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Panel:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_yx35g"]
+resource_name = "open"
+length = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Panel:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.85, 0.85), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Panel:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(450, 270), Vector2(423.5, 207.5)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Panel:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_abn1t"]
+_data = {
+&"RESET": SubResource("Animation_vd2mf"),
+&"close": SubResource("Animation_abn1t"),
+&"open": SubResource("Animation_yx35g")
+}
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_komsw"]
+texture = ExtResource("2_5w6ei")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5w6ei"]
+texture = ExtResource("3_jiu6o")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jiu6o"]
+texture = ExtResource("3_jiu6o")
+
+[sub_resource type="Animation" id="Animation_8ti4s"]
+resource_name = "open_help"
+length = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.85, 0.85), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(100, 100), Vector2(0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_shaba"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_m0shj"]
+resource_name = "close_help"
+length = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(0.85, 0.85)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(100, 100)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_m0shj"]
+_data = {
+&"RESET": SubResource("Animation_shaba"),
+&"close_help": SubResource("Animation_m0shj"),
+&"open_help": SubResource("Animation_8ti4s")
+}
+
+[node name="PauseMenu" type="CanvasLayer"]
+process_mode = 3
+script = ExtResource("1_jvnd5")
+level_2 = ExtResource("2_yx35g")
+
+[node name="MainMenu" type="Control" parent="."]
+process_mode = 2
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="MainMenu"]
+modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(300, 200)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -152.5
+offset_top = -116.5
+offset_right = 152.5003
+offset_bottom = 116.50009
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainMenu/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Label" type="Label" parent="MainMenu/Panel/VBoxContainer"]
+texture_filter = 1
+layout_mode = 2
+text = "\"Main Menu\""
+label_settings = SubResource("LabelSettings_jvnd5")
+horizontal_alignment = 1
+
+[node name="Music" type="HBoxContainer" parent="MainMenu/Panel/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 13
+
+[node name="Label" type="Label" parent="MainMenu/Panel/VBoxContainer/Music"]
+texture_filter = 1
+layout_mode = 2
+text = "  Music"
+label_settings = SubResource("LabelSettings_jvnd5")
+horizontal_alignment = 1
+
+[node name="HSlider" type="HSlider" parent="MainMenu/Panel/VBoxContainer/Music"]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="SFX" type="HBoxContainer" parent="MainMenu/Panel/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 35
+
+[node name="Label" type="Label" parent="MainMenu/Panel/VBoxContainer/SFX"]
+texture_filter = 1
+layout_mode = 2
+text = "  SFX"
+label_settings = SubResource("LabelSettings_jvnd5")
+horizontal_alignment = 1
+
+[node name="HSlider" type="HSlider" parent="MainMenu/Panel/VBoxContainer/SFX"]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="MarginContainer2" type="HBoxContainer" parent="MainMenu/Panel/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="KillContainer" type="HBoxContainer" parent="MainMenu/Panel/VBoxContainer/MarginContainer2"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="MainMenu/Panel/VBoxContainer/MarginContainer2/KillContainer"]
+texture_filter = 1
+layout_mode = 2
+text = "  Kills :"
+label_settings = SubResource("LabelSettings_jvnd5")
+horizontal_alignment = 1
+
+[node name="Kills" type="Label" parent="MainMenu/Panel/VBoxContainer/MarginContainer2/KillContainer"]
+texture_filter = 1
+layout_mode = 2
+text = "0"
+label_settings = SubResource("LabelSettings_jvnd5")
+horizontal_alignment = 1
+
+[node name="DeathContainer" type="HBoxContainer" parent="MainMenu/Panel/VBoxContainer/MarginContainer2"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="MainMenu/Panel/VBoxContainer/MarginContainer2/DeathContainer"]
+texture_filter = 1
+layout_mode = 2
+text = "  Deaths :"
+label_settings = SubResource("LabelSettings_jvnd5")
+horizontal_alignment = 1
+
+[node name="Deaths" type="Label" parent="MainMenu/Panel/VBoxContainer/MarginContainer2/DeathContainer"]
+texture_filter = 1
+layout_mode = 2
+text = "0"
+label_settings = SubResource("LabelSettings_jvnd5")
+horizontal_alignment = 1
+
+[node name="MarginContainer3" type="MarginContainer" parent="MainMenu/Panel/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 3
+
+[node name="MarginContainer" type="HBoxContainer" parent="MainMenu/Panel/VBoxContainer/MarginContainer3"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 170
+
+[node name="Button" type="Button" parent="MainMenu/Panel/VBoxContainer/MarginContainer3/MarginContainer"]
+texture_filter = 1
+custom_minimum_size = Vector2(100, 30)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_normal_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_abn1t")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_40atx")
+theme_override_styles/hover = SubResource("StyleBoxFlat_yx35g")
+text = "Next Level"
+
+[node name="HelpMenuButton" type="Button" parent="MainMenu/Panel/VBoxContainer/MarginContainer3/MarginContainer"]
+texture_filter = 1
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+theme_override_styles/normal = SubResource("StyleBoxTexture_40atx")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_yx35g")
+theme_override_styles/hover = SubResource("StyleBoxTexture_vd2mf")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="MainMenu/Panel"]
+process_mode = 3
+root_node = NodePath("../..")
+libraries = {
+&"": SubResource("AnimationLibrary_abn1t")
+}
+
+[node name="HelpMenu" type="Control" parent="."]
+process_mode = 2
+modulate = Color(1, 1, 1, 0)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="HelpMenu"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -160.0
+offset_top = -110.0
+offset_right = 160.00049
+offset_bottom = 109.99988
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+
+[node name="NinePatchRect" type="NinePatchRect" parent="HelpMenu/MarginContainer"]
+texture_filter = 1
+layout_mode = 2
+region_rect = Rect2(3, 4, 14, 14)
+patch_margin_left = 1
+patch_margin_top = 1
+patch_margin_right = 1
+patch_margin_bottom = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel" type="PanelContainer" parent="HelpMenu/MarginContainer/NinePatchRect"]
+custom_minimum_size = Vector2(300, 200)
+layout_mode = 0
+offset_right = 300.0
+offset_bottom = 200.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HelpMenu/MarginContainer/NinePatchRect/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 7
+
+[node name="MarginContainer" type="MarginContainer" parent="HelpMenu/MarginContainer/NinePatchRect/Panel/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_bottom = 10
+
+[node name="Label" type="Label" parent="HelpMenu/MarginContainer/NinePatchRect/Panel/VBoxContainer"]
+texture_filter = 1
+layout_mode = 2
+text = "\"Help Menu\""
+label_settings = SubResource("LabelSettings_jvnd5")
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="HelpMenu/MarginContainer/NinePatchRect/Panel/VBoxContainer"]
+texture_filter = 1
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+text = "The purpose of the game is to gather as much strawberries as you can ...
+And be really careful with those evil enemies out there!!!"
+label_settings = SubResource("LabelSettings_jvnd5")
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="MarginContainer2" type="MarginContainer" parent="HelpMenu"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -160.0
+offset_top = -110.0
+offset_right = 160.00049
+offset_bottom = 109.99997
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ExitHelpMenuButton" type="Button" parent="HelpMenu/MarginContainer2"]
+texture_filter = 1
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_komsw")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_5w6ei")
+theme_override_styles/hover = SubResource("StyleBoxTexture_jiu6o")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="HelpMenu"]
+process_mode = 3
+libraries = {
+&"": SubResource("AnimationLibrary_m0shj")
+}
+
+[node name="ClickSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_yx35g")
+bus = &"SFX"
+
+[connection signal="pressed" from="MainMenu/Panel/VBoxContainer/MarginContainer3/MarginContainer/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="MainMenu/Panel/VBoxContainer/MarginContainer3/MarginContainer/HelpMenuButton" to="." method="_on_help_menu_button_pressed"]
+[connection signal="pressed" from="HelpMenu/MarginContainer2/ExitHelpMenuButton" to="." method="_on_exit_help_menu_button_pressed"]

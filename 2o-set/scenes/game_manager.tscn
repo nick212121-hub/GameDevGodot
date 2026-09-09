@@ -1,0 +1,84 @@
+[gd_scene load_steps=7 format=3 uid="uid://bwkhr2fhajsbk"]
+
+[ext_resource type="Script" uid="uid://b0rdaaad65xwj" path="res://scripts/game_manager.gd" id="1_udu3i"]
+[ext_resource type="AudioStream" uid="uid://cjxx1fgpmthum" path="res://assets/sound/sfx/1st&2nd_death.wav" id="2_oo155"]
+[ext_resource type="AudioStream" uid="uid://c8qmibrkilonf" path="res://assets/sound/sfx/final_death.wav" id="3_eaq8r"]
+[ext_resource type="Texture2D" uid="uid://csvbshrf3s2sm" path="res://assets/items/heart.png" id="4_oo155"]
+[ext_resource type="Texture2D" uid="uid://xq5e6dyh0lvh" path="res://assets/items/pixil-frame-0 (3).png" id="5_eaq8r"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_ternb"]
+line_spacing = 5.0
+font_size = 60
+outline_size = 5
+outline_color = Color(0, 0, 0, 1)
+
+[node name="GameManager" type="Node" node_paths=PackedStringArray("hearts")]
+script = ExtResource("1_udu3i")
+hearts = [NodePath("CanvasLayer2/Panel/HBoxContainer/TextureRect"), NodePath("CanvasLayer2/Panel/HBoxContainer/TextureRect2"), NodePath("CanvasLayer2/Panel/HBoxContainer/TextureRect3")]
+
+[node name="1st_2nd_death" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_oo155")
+volume_db = -5.0
+bus = &"SFX"
+
+[node name="final_death" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_eaq8r")
+volume_db = -5.0
+bus = &"SFX"
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="."]
+
+[node name="Panel" type="Panel" parent="CanvasLayer2"]
+offset_left = 929.0
+offset_top = 27.000002
+offset_right = 1152.0
+offset_bottom = 100.0
+scale = Vector2(0.7772727, 0.8028169)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer2/Panel"]
+layout_mode = 0
+offset_right = 221.0
+offset_bottom = 70.0
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer2/Panel/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("4_oo155")
+expand_mode = 2
+
+[node name="TextureRect2" type="TextureRect" parent="CanvasLayer2/Panel/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("4_oo155")
+expand_mode = 2
+
+[node name="TextureRect3" type="TextureRect" parent="CanvasLayer2/Panel/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("4_oo155")
+expand_mode = 2
+
+[node name="CanvasLayer4" type="CanvasLayer" parent="."]
+
+[node name="Panel" type="Panel" parent="CanvasLayer4"]
+offset_left = 1038.0
+offset_top = 101.0
+offset_right = 1223.6692
+offset_bottom = 171.95921
+scale = Vector2(0.32145113, 0.50733364)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer4/Panel"]
+layout_mode = 0
+offset_right = 221.0
+offset_bottom = 70.0
+scale = Vector2(1.0115219, 0.8657606)
+alignment = 1
+
+[node name="Label" type="Label" parent="CanvasLayer4/Panel/HBoxContainer"]
+layout_mode = 2
+text = "0  "
+label_settings = SubResource("LabelSettings_ternb")
+vertical_alignment = 2
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer4/Panel/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("5_eaq8r")
+expand_mode = 3
+stretch_mode = 3

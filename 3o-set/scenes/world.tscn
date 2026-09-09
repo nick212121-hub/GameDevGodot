@@ -1,0 +1,122 @@
+[gd_scene load_steps=16 format=3 uid="uid://cecu07vcn6msj"]
+
+[ext_resource type="PackedScene" uid="uid://c2ou2sphup8y3" path="res://scenes/player.tscn" id="1_nnsk1"]
+[ext_resource type="PackedScene" uid="uid://1dqwdd6mqts6" path="res://scenes/door.tscn" id="2_rwgxs"]
+[ext_resource type="PackedScene" uid="uid://c78b4hh3k4803" path="res://scenes/wall.tscn" id="3_4wyf3"]
+[ext_resource type="PackedScene" uid="uid://bgelctxborfqh" path="res://scenes/room.tscn" id="4_k0juu"]
+[ext_resource type="Script" uid="uid://cv33nrqlsvamp" path="res://scripts/path_follow_3d.gd" id="5_71j4m"]
+[ext_resource type="PackedScene" uid="uid://qks0lcmq5gny" path="res://scenes/enemy.tscn" id="6_qfnet"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_e5uuo"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_nnsk1"]
+sky_material = SubResource("ProceduralSkyMaterial_e5uuo")
+
+[sub_resource type="Environment" id="Environment_rwgxs"]
+background_mode = 2
+sky = SubResource("Sky_nnsk1")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4wyf3"]
+albedo_color = Color(0.99215686, 0.06666667, 0, 1)
+
+[sub_resource type="Curve3D" id="Curve3D_k0juu"]
+closed = true
+bake_interval = 131.85
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, -0.605587, 0, 0, 0, 0, 0, 0, 14.033403, 0, 0, 0, 0, 0, 0, 0, 0, 13, 4, 0, 0, 0, 0, 0, 0, 0, 26.656765, 4, -1.6465111, 0, 0, 0, 0, 0, 0, 30.692142, 1.3631711, 4.6801395, 0, 0, 0, 0, 0, 0, 26.302532, 0, 14.531788, 0, 0, 0, 0, 0, 0, 0, 0, 13.728041),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 7
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_71j4m"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qfnet"]
+size = Vector3(3, 0.5, 3)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_71j4m"]
+metallic = 0.39
+roughness = 0.0
+roughness_texture_channel = 3
+
+[sub_resource type="BoxMesh" id="BoxMesh_71j4m"]
+material = SubResource("StandardMaterial3D_71j4m")
+size = Vector3(3, 0.5, 3)
+
+[node name="World" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_rwgxs")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.8660254, -0.4667903, 0.17918402, 0, 0.35836798, 0.93358046, -0.50000006, 0.80850434, -0.31035578, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Platform" type="CSGBox3D" parent="."]
+transform = Transform3D(-0.15230007, 0, 3.4545903, 0, 0.29570758, 0, -3.5292826, 0, -0.14907685, -19.542608, 0.69141173, 22.952957)
+use_collision = true
+size = Vector3(2, 1, 2)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="."]
+transform = Transform3D(67.02271, 0, 0, 0, 0.07712059, 0, 0, 0, 61.68724, 0.42409897, -1.1596894, -0.355587)
+material_override = SubResource("StandardMaterial3D_4wyf3")
+use_collision = true
+size = Vector3(1, 0, 1)
+
+[node name="CharacterBody3D" parent="." instance=ExtResource("1_nnsk1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.13354301, -0.00739336, 2.0966673)
+floor_snap_length = 1.0
+
+[node name="Door" parent="." instance=ExtResource("2_rwgxs")]
+transform = Transform3D(-6.388195e-08, 0, 0.975437, 0, 1.2314601, 0, -1.4614487, 0, -4.2637705e-08, -10.776015, 0.1, 7.890857)
+
+[node name="Door2" parent="." instance=ExtResource("2_rwgxs")]
+transform = Transform3D(-1.7502781, 0, -1.472869e-07, 0, 1.7959188, 0, 2.6428464e-07, 0, -0.97543705, 10.592, 0.966, 7.230133)
+
+[node name="Door3" parent="." instance=ExtResource("2_rwgxs")]
+transform = Transform3D(-1.7502781, 0, -8.527541e-08, 0, 1.7956853, 0, 1.5301418e-07, 0, -0.97543705, 10.592352, 0.9664577, 16.185225)
+
+[node name="Room" parent="." instance=ExtResource("4_k0juu")]
+transform = Transform3D(3.5139217, 0, 0, 0, 3.6359377, 0, 0, 0, 3.529243, 10.467, 2.1, 11.685)
+
+[node name="Wall" parent="." instance=ExtResource("3_4wyf3")]
+transform = Transform3D(-2.3287507e-07, 0, 1.0000001, 0, 2.3464522, 0, -5.3275604, 0, -4.3711392e-08, -11.572805, 0.010109425, -12.519904)
+
+[node name="Wall2" parent="." instance=ExtResource("3_4wyf3")]
+transform = Transform3D(-1.279935e-07, 0, 1.0000001, 0, 2.3464522, 0, -2.9281497, 0, -4.3711392e-08, -11.572805, 0.08250332, 19.739777)
+
+[node name="Path3D" type="Path3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -23.25793)
+curve = SubResource("Curve3D_k0juu")
+
+[node name="PathFollow3D" type="PathFollow3D" parent="Path3D"]
+transform = Transform3D(0.9999978, 0, 0, 0, 1.0000006, 0, 0, 0, 0.9999989, 0, 0, -0.605587)
+rotation_mode = 0
+tilt_enabled = false
+script = ExtResource("5_71j4m")
+
+[node name="RemoteTransform3D" type="RemoteTransform3D" parent="Path3D/PathFollow3D"]
+remote_path = NodePath("../../../Platform2")
+
+[node name="Platform2" type="AnimatableBody3D" parent="."]
+transform = Transform3D(0.9999978, 0, 0, 0, 1.0000006, 0, 0, 0, 0.9999989, 0, 0, -23.863518)
+physics_material_override = SubResource("PhysicsMaterial_71j4m")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platform2"]
+shape = SubResource("BoxShape3D_qfnet")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Platform2"]
+mesh = SubResource("BoxMesh_71j4m")
+skeleton = NodePath("../../Path3D/PathFollow3D")
+
+[node name="Enemy" parent="." instance=ExtResource("6_qfnet")]
+transform = Transform3D(1.0000023, 0, 0, 0, 0.99999946, 0, 0, 0, 1.0000011, 4.621206, -0.18095699, 4.0136356)
+
+[node name="Enemy2" parent="." instance=ExtResource("6_qfnet")]
+transform = Transform3D(1.0000023, 0, 0, 0, 0.99999946, 0, 0, 0, 1.0000011, 22.122162, 0.10263586, 0.12047768)
+
+[node name="Enemy3" parent="." instance=ExtResource("6_qfnet")]
+transform = Transform3D(1.0000023, 0, 0, 0, 0.99999946, 0, 0, 0, 1.0000011, 25.982725, 0.038413614, -5.8462915)

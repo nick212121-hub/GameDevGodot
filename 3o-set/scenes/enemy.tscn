@@ -1,0 +1,94 @@
+[gd_scene load_steps=10 format=3 uid="uid://qks0lcmq5gny"]
+
+[ext_resource type="Script" uid="uid://bx5foduxh55ul" path="res://scripts/enemy.gd" id="1_7p1mj"]
+[ext_resource type="PackedScene" uid="uid://r53m4x78eega" path="res://scenes/bullet_hole.tscn" id="2_md0e3"]
+[ext_resource type="AudioStream" uid="uid://dn2tfgi6b25hk" path="res://assets/sound/SFX/death_voice.wav" id="3_4ra3w"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_b2mh8"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b2mh8"]
+albedo_color = Color(0, 0.3764706, 1, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_cvunv"]
+
+[sub_resource type="Animation" id="Animation_5uy6h"]
+resource_name = "death"
+length = 3.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6333333, 1.2, 1.6, 2.2333333, 2.6666667, 3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 0.17453292), Vector3(0, 0, -0.17453292), Vector3(-0.61086524, 0, 0), Vector3(-0.9599311, 0, 0), Vector3(-1.3089969, 0, 0), Vector3(-1.5707964, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("death_sound:playing")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_c4w8v"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("death_sound:playing")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xwavj"]
+_data = {
+&"RESET": SubResource("Animation_c4w8v"),
+&"death": SubResource("Animation_5uy6h")
+}
+
+[node name="Enemy" type="CharacterBody3D" groups=["enemy"]]
+script = ExtResource("1_7p1mj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_b2mh8")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+material_override = SubResource("StandardMaterial3D_b2mh8")
+mesh = SubResource("CapsuleMesh_cvunv")
+
+[node name="MeshInstance3D2" parent="." instance=ExtResource("2_md0e3")]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_xwavj")
+}
+
+[node name="death_sound" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("3_4ra3w")
+volume_db = -11.954

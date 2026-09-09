@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://dlaq73kbfgd1g"]
+
+[ext_resource type="Script" uid="uid://defd5xpj2je3b" path="res://autoload.gd" id="1_jjwjd"]
+
+[node name="Autoload" type="Node2D"]
+script = ExtResource("1_jjwjd")

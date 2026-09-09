@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://dehslbqmf5wrj"]
+
+[ext_resource type="AudioStream" uid="uid://bbpqahgd746b" path="res://assets/sound/music/Zambolino - Heat (freetouse.com).mp3" id="1_k6dxv"]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer"]
+stream = ExtResource("1_k6dxv")
+autoplay = true
+bus = &"Music"

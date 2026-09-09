@@ -1,0 +1,346 @@
+[gd_scene load_steps=24 format=3 uid="uid://c2ou2sphup8y3"]
+
+[ext_resource type="Script" uid="uid://qsrsc3lkfpll" path="res://scripts/player.gd" id="1_3vyb7"]
+[ext_resource type="AudioStream" uid="uid://domb5ipccj71y" path="res://assets/sound/SFX/cartoon-jump-6462.mp3" id="2_g2els"]
+[ext_resource type="Script" uid="uid://dqy6v1ccw7od7" path="res://scripts/camera_3d.gd" id="2_smehm"]
+[ext_resource type="Script" uid="uid://saxd3dr5j8cv" path="res://scripts/player_state_machine.gd" id="3_qlg0r"]
+[ext_resource type="AudioStream" uid="uid://bwqbbt8xu8eh1" path="res://assets/sound/SFX/reload.wav" id="4_d2wvv"]
+[ext_resource type="Script" uid="uid://b4xseif8uueve" path="res://scripts/idle_player_state.gd" id="4_tuyoq"]
+[ext_resource type="Script" uid="uid://t7bjvw4kbo50" path="res://scripts/walking_player_state.gd" id="5_fjrip"]
+[ext_resource type="Script" uid="uid://dcmosru6be6yd" path="res://scripts/sprint_player_state.gd" id="6_tuyoq"]
+[ext_resource type="PackedScene" uid="uid://c1k3s5rm62yps" path="res://assets/3D/scifi_gun.glb" id="7_fjrip"]
+[ext_resource type="Script" uid="uid://cuu6xbx2sx6lm" path="res://scripts/crouch_player_state.gd" id="9_ur7pv"]
+[ext_resource type="Script" uid="uid://b7xjgcge885gb" path="res://scripts/air_player_state.gd" id="10_y4r1p"]
+[ext_resource type="AudioStream" uid="uid://e4pypfm6oj2b" path="res://assets/sound/SFX/grenade.wav" id="12_3v2ag"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_u8vuu"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_3vyb7"]
+
+[sub_resource type="Animation" id="Animation_d2wvv"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.7566544, -0.3936627, -0.6784651)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 1.579523, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../Reload:playing")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_y4r1p"]
+resource_name = "recoil"
+length = 0.18
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.09, 0.18),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0.7566544, -0.3936627, -0.6784651), Vector3(0.757, -0.394, -0.9), Vector3(0.7566544, -0.3936627, -0.6784651)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.09, 0.18),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 1.579523, 0), Vector3(-0.3298672, 1.579523, 0), Vector3(0, 1.579523, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_3v2ag"]
+resource_name = "reload"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.0667, 0.23333335, 0.73333335),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 1.579523, 0), Vector3(0, 2.115339, 0), Vector3(0, 2.115339, 0), Vector3(0, 1.579523, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Reload:playing")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:position")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.26666668),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0.757, -0.394, -0.8), Vector3(0.7566544, -0.3936627, -0.6784651)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3v2ag"]
+_data = {
+&"RESET": SubResource("Animation_d2wvv"),
+&"recoil": SubResource("Animation_y4r1p"),
+&"reload": SubResource("Animation_3v2ag")
+}
+
+[sub_resource type="Animation" id="Animation_g2els"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CollisionShape3D:shape:height")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [2.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CollisionShape3D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Head:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0.5, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("jump&crouch:playing")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_3vyb7"]
+resource_name = "crouch"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CollisionShape3D:shape:height")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [2.0, 1.5]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CollisionShape3D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, -0.25, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Head:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0.5, 0), Vector3(0, 0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("jump&crouch:playing")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qhqgy"]
+_data = {
+&"RESET": SubResource("Animation_g2els"),
+&"crouch": SubResource("Animation_3vyb7")
+}
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_3vyb7"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_d2wvv"]
+font_size = 19
+outline_size = 5
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Player" type="CharacterBody3D" groups=["player"]]
+script = ExtResource("1_3vyb7")
+ammo_label_path = NodePath("CanvasLayer/HUD/MarginContainer/AmmoLabel")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_u8vuu")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CollisionShape3D"]
+mesh = SubResource("CapsuleMesh_3vyb7")
+
+[node name="Head" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Head"]
+script = ExtResource("2_smehm")
+
+[node name="Weapon" type="Node3D" parent="Head/Camera3D"]
+
+[node name="Sketchfab_Scene" parent="Head/Camera3D/Weapon" instance=ExtResource("7_fjrip")]
+transform = Transform3D(-0.000872653, 0, 0.099996194, 0, 0.1, 0, -0.099996194, 0, -0.000872653, 0.7566544, -0.3936627, -0.6784651)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Head/Camera3D/Weapon/Sketchfab_Scene"]
+libraries = {
+&"": SubResource("AnimationLibrary_3v2ag")
+}
+
+[node name="Reload" type="AudioStreamPlayer3D" parent="Head/Camera3D/Weapon"]
+stream = ExtResource("4_d2wvv")
+volume_db = -12.729
+
+[node name="GrenadeThrow" type="Marker3D" parent="Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2241888, 0, -1.2413387)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_qhqgy")
+}
+
+[node name="ShapeCast3D" type="ShapeCast3D" parent="."]
+shape = SubResource("SphereShape3D_3vyb7")
+target_position = Vector3(0, 0.5, 0)
+debug_shape_custom_color = Color(0, 1, 0, 1)
+
+[node name="jump&crouch" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("2_g2els")
+bus = &"SFX"
+
+[node name="PlayerStateMachine" type="Node" parent="." node_paths=PackedStringArray("CURRENT_STATE")]
+script = ExtResource("3_qlg0r")
+CURRENT_STATE = NodePath("IdlePlayerState")
+
+[node name="IdlePlayerState" type="Node" parent="PlayerStateMachine"]
+script = ExtResource("4_tuyoq")
+
+[node name="WalkingPlayerState" type="Node" parent="PlayerStateMachine"]
+script = ExtResource("5_fjrip")
+
+[node name="SprintPlayerState" type="Node" parent="PlayerStateMachine"]
+script = ExtResource("6_tuyoq")
+
+[node name="CrouchPlayerState" type="Node" parent="PlayerStateMachine"]
+script = ExtResource("9_ur7pv")
+metadata/_custom_type_script = "uid://saxd3dr5j8cv"
+
+[node name="AirPlayerState" type="Node" parent="PlayerStateMachine"]
+script = ExtResource("10_y4r1p")
+metadata/_custom_type_script = "uid://cw8mqf20dawwr"
+
+[node name="CanThrowTimer" type="Timer" parent="."]
+wait_time = 5.0
+one_shot = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="HUD" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/HUD"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 13
+
+[node name="AmmoLabel" type="Label" parent="CanvasLayer/HUD/MarginContainer"]
+layout_mode = 2
+text = "12/12"
+label_settings = SubResource("LabelSettings_d2wvv")
+
+[node name="c4_sound" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("12_3v2ag")
+volume_db = 5.0
+
+[connection signal="animation_finished" from="Head/Camera3D/Weapon/Sketchfab_Scene/AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
+[connection signal="animation_started" from="AnimationPlayer" to="." method="_on_animation_player_animation_started"]
+[connection signal="timeout" from="CanThrowTimer" to="." method="_on_can_throw_timer_timeout"]

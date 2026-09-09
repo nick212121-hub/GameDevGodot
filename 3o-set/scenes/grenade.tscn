@@ -1,0 +1,44 @@
+[gd_scene load_steps=7 format=3 uid="uid://cwre30g1g7ycx"]
+
+[ext_resource type="Script" uid="uid://b71pt4olybap2" path="res://scripts/grenade.gd" id="1_cvyik"]
+[ext_resource type="AudioStream" uid="uid://e4pypfm6oj2b" path="res://assets/sound/SFX/grenade.wav" id="2_wxtds"]
+[ext_resource type="AudioStream" uid="uid://dp23imno3bs0u" path="res://assets/sound/SFX/bomb_beep.mp3" id="3_vhiwl"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_1xt3t"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_cvyik"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_wxtds"]
+radius = 11.987551
+
+[node name="Grenade" type="RigidBody3D"]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 0)
+script = ExtResource("1_cvyik")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 0)
+mesh = SubResource("SphereMesh_1xt3t")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 0)
+shape = SubResource("SphereShape3D_cvyik")
+
+[node name="Area3D" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+shape = SubResource("SphereShape3D_wxtds")
+
+[node name="FuseTimer" type="Timer" parent="."]
+wait_time = 5.0
+one_shot = true
+autostart = true
+
+[node name="GrenadeSound" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("2_wxtds")
+
+[node name="FuseSound" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(3.333333, 0, 0, 0, 3.333333, 0, 0, 0, 3.333333, 0, 0, 0)
+stream = ExtResource("3_vhiwl")
+autoplay = true
+
+[connection signal="timeout" from="FuseTimer" to="." method="_on_fuse_timer_timeout"]

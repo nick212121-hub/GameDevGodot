@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://bgelctxborfqh"]
+
+[node name="CSGCombiner3D" type="CSGCombiner3D"]
+use_collision = true
+
+[node name="Room" type="CSGBox3D" parent="."]
+size = Vector3(5, 2, 3)
+
+[node name="EmptySpace" type="CSGBox3D" parent="."]
+operation = 2
+size = Vector3(4.5, 1.5, 2.5)
+
+[node name="Doors" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.30427682, 0)
+operation = 2
+size = Vector3(1, 1, 4)
